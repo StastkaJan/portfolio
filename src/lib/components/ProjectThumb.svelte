@@ -25,6 +25,8 @@
 		object-fit: cover;
 		object-position: top;
 		filter: grayscale(0.3);
-		transition: transform 0.5s ease, filter var(--transition);
+		transition:
+			transform 0.5s ease,
+			filter var(--transition);
 	}
 </style>

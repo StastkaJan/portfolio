@@ -1,7 +1,7 @@
 <script lang="ts">
 	import type { HeroData } from '$lib/types';
-	import LinkedIn from './icons/LinkedIn.svelte';
-	import GitHub from './icons/GitHub.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import SocialLinks from '$lib/components/SocialLinks.svelte';
 	import avatar400 from '$lib/assets/avatar-400.webp';
 	import avatar800 from '$lib/assets/avatar-800.webp';
 
@@ -19,15 +19,8 @@
 		<p class="desc">{hero.description}</p>
 
 		<div class="ctas">
-			<a href="#contact" class="btn btn-primary">Get in touch</a>
-			<a href={hero.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-				<LinkedIn />
-				LinkedIn
-			</a>
-			<a href={hero.github} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-				<GitHub />
-				GitHub
-			</a>
+			<Button href="#contact" variant="primary">Get in touch</Button>
+			<SocialLinks linkedin={hero.linkedin} github={hero.github} />
 		</div>
 	</div>
 
@@ -49,7 +42,9 @@
 		gap: 4rem;
 	}
 
-	.content { max-width: 620px; }
+	.content {
+		max-width: 620px;
+	}
 
 	.status {
 		display: inline-flex;
@@ -73,9 +68,15 @@
 	}
 
 	@keyframes pulse {
-		0% { box-shadow: 0 0 0 0 rgba(245, 177, 61, 0.4); }
-		70% { box-shadow: 0 0 0 8px rgba(245, 177, 61, 0); }
-		100% { box-shadow: 0 0 0 0 rgba(245, 177, 61, 0); }
+		0% {
+			box-shadow: 0 0 0 0 rgba(245, 177, 61, 0.4);
+		}
+		70% {
+			box-shadow: 0 0 0 8px rgba(245, 177, 61, 0);
+		}
+		100% {
+			box-shadow: 0 0 0 0 rgba(245, 177, 61, 0);
+		}
 	}
 
 	h1 {
@@ -110,7 +111,11 @@
 		margin-bottom: 2.25rem;
 	}
 
-	.ctas { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+	.ctas {
+		display: flex;
+		gap: 0.75rem;
+		flex-wrap: wrap;
+	}
 
 	.portrait {
 		position: relative;
