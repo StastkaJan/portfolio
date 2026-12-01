@@ -39,6 +39,10 @@
 	}
 
 	@media (max-width: 480px) {
-		.container { flex-direction: column; gap: 0.75rem; text-align: center; }
+		.container {
+			flex-direction: column;
+			gap: 0.75rem;
+			text-align: center;
+		}
 	}
 </style>

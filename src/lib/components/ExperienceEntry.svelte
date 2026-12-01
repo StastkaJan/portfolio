@@ -1,37 +1,29 @@
 <script lang="ts">
 	import type { ExperienceItem } from '$lib/types';
-	let { experience }: { experience: ExperienceItem[] } = $props();
+	import TagList from './TagList.svelte';
+
+	let { item }: { item: ExperienceItem } = $props();
 </script>
 
-<div class="list">
-	{#each experience as item}
-		<article class="item">
-			<div class="meta">
-				<span class="period">{item.period}</span>
-				<span class="company">{item.company}</span>
-				<span class="location">{item.location}</span>
-			</div>
+<article class="entry">
+	<div class="meta">
+		<span class="period">{item.period}</span>
+		<span class="company">{item.company}</span>
+		<span class="location">{item.location}</span>
+	</div>
 
-			<div class="body">
-				<h3>{item.role}</h3>
-				<p><strong>Responsibilities:</strong> {item.responsibilities}</p>
-				<p><strong>Achievements:</strong> {item.achievements}</p>
-				<div class="skills">
-					{#each item.skills as skill}
-						<span class="tag">{skill}</span>
-					{/each}
-				</div>
-			</div>
-		</article>
-	{/each}
-</div>
+	<div class="body">
+		<h3>{item.role}</h3>
+		<p><strong>Responsibilities:</strong> {item.responsibilities}</p>
+		<p><strong>Achievements:</strong> {item.achievements}</p>
+		<div class="skills">
+			<TagList tags={item.skills} label="Skills used" />
+		</div>
+	</div>
+</article>
 
 <style lang="scss">
-	.list {
-		border-top: 1px solid var(--border);
-	}
-
-	.item {
+	.entry {
 		display: grid;
 		grid-template-columns: 240px 1fr;
 		gap: 2.5rem;
@@ -101,18 +93,17 @@
 	}
 
 	.skills {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.45rem;
 		margin-top: 1.25rem;
 	}
 
 	@media (max-width: 768px) {
-		.item {
+		.entry {
 			grid-template-columns: 1fr;
 			gap: 1.25rem;
 			padding-left: 1.5rem;
 		}
-		.meta { padding-left: 0; }
+		.meta {
+			padding-left: 0;
+		}
 	}
 </style>

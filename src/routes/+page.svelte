@@ -1,38 +1,40 @@
 <script lang="ts">
 	import type { PortfolioData } from '$lib/types';
-	import Header from '$lib/components/Header.svelte';
-	import Hero from '$lib/components/Hero.svelte';
+	import Header from '$lib/layout/Header.svelte';
+	import Hero from '$lib/sections/Hero.svelte';
 	import Section from '$lib/components/Section.svelte';
-	import About from '$lib/components/About.svelte';
-	import Experience from '$lib/components/Experience.svelte';
-	import Projects from '$lib/components/Projects.svelte';
-	import Skills from '$lib/components/Skills.svelte';
-	import Languages from '$lib/components/Languages.svelte';
-	import Contact from '$lib/components/Contact.svelte';
-	import Footer from '$lib/components/Footer.svelte';
+	import About from '$lib/sections/About.svelte';
+	import Experience from '$lib/sections/Experience.svelte';
+	import Projects from '$lib/sections/Projects.svelte';
+	import Skills from '$lib/sections/Skills.svelte';
+	import Languages from '$lib/sections/Languages.svelte';
+	import Contact from '$lib/sections/Contact.svelte';
+	import Footer from '$lib/layout/Footer.svelte';
 
 	let { data }: { data: { portfolio: PortfolioData } } = $props();
 	const { portfolio } = $derived(data);
 	const canonical = 'https://stastka.dev/';
 	const title = $derived(`${portfolio.hero.name} — ${portfolio.hero.title}`);
-	const structuredData = $derived(JSON.stringify({
-		'@context': 'https://schema.org',
-		'@type': 'ProfilePage',
-		'@id': canonical,
-		url: canonical,
-		name: title,
-		description: portfolio.hero.description,
-		mainEntity: {
-			'@type': 'Person',
-			'@id': `${canonical}#person`,
-			name: portfolio.hero.name,
-			jobTitle: portfolio.hero.title,
-			description: portfolio.hero.description,
+	const structuredData = $derived(
+		JSON.stringify({
+			'@context': 'https://schema.org',
+			'@type': 'ProfilePage',
+			'@id': canonical,
 			url: canonical,
-			image: `${canonical}avatar.jpg`,
-			sameAs: [portfolio.hero.github, portfolio.hero.linkedin]
-		}
-	}).replace(/</g, '\\u003c'));
+			name: title,
+			description: portfolio.hero.description,
+			mainEntity: {
+				'@type': 'Person',
+				'@id': `${canonical}#person`,
+				name: portfolio.hero.name,
+				jobTitle: portfolio.hero.title,
+				description: portfolio.hero.description,
+				url: canonical,
+				image: `${canonical}avatar.jpg`,
+				sameAs: [portfolio.hero.github, portfolio.hero.linkedin]
+			}
+		}).replace(/</g, '\\u003c')
+	);
 </script>
 
 <svelte:head>

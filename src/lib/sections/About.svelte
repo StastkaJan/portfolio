@@ -61,6 +61,9 @@
 	}
 
 	@media (max-width: 768px) {
-		.grid { grid-template-columns: 1fr; gap: 2.5rem; }
+		.grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
 	}
 </style>

@@ -6,7 +6,7 @@ const config = {
 	preprocess: vitePreprocess(),
 	kit: {
 		adapter: adapter(),
-		inlineStyleThreshold: 16000,
+		inlineStyleThreshold: 16000
 	}
 };
 
