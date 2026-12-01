@@ -26,7 +26,7 @@
       "period": "May 2024 – Present",
       "location": "Prague · Full-time · Hybrid",
       "responsibilities": "Custom web app support (AYM & Caroda) · Ensuring ad script delivery and quality · Main owner of React components & E2E tests · Collaboration on platforms merge (R2B2 & Caroda).",
-      "achievements": "Finished ongoing redesign · Rework from React Table to TanStack Table · Replace drag & drop and date picker libraries · Upgrade React from v16 to v18 & prepare for v19 · Migration from Timescale to ClickHouse · Reduce ad delivery script size by ~10% gzip (~30% raw) · Automate ad placement creation in Caroda.",
+      "achievements": "Finished ongoing redesign · Rework from React Table to TanStack Table · Replace drag & drop and date picker libraries · Upgrade React from v16 to v18 · Refactoring the component library & migrating to React 19 (in progress) · Migration from Timescale to ClickHouse · Reduce ad delivery script size by ~10% gzip (~30% raw) · Automate ad placement creation in Caroda.",
       "skills": [
         "TypeScript",
         "React",
