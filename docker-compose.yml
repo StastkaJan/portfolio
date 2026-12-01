@@ -2,9 +2,9 @@ x-portfolio: &portfolio
   build: .
   image: ${PORTFOLIO_IMAGE:-portfolio:latest}
   expose:
-    - "3000"
+    - '3000'
   healthcheck:
-    test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3000/"]
+    test: ['CMD', 'wget', '--spider', '-q', 'http://127.0.0.1:3000/']
     interval: 2s
     timeout: 2s
     retries: 30
@@ -20,8 +20,8 @@ services:
   caddy:
     image: caddy:alpine
     ports:
-      - "80:80"
-      - "443:443"
+      - '80:80'
+      - '443:443'
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile
       - ./preview-routes:/etc/caddy/preview-routes:ro
