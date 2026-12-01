@@ -23,8 +23,30 @@ jobs:
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: build
 
-  deploy:
+  # stastka.dev is served by Cloudflare Pages, not the VPS.
+  deploy-pages:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npx -y wrangler@4 pages deploy build --project-name jan-stastka --branch main --commit-hash ${{ github.sha }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 23129f005177d2f8778c1c31bdbd95fc
+
+  # VPS Caddy stack: proxies papuplan.cz and meal-plan preview routes.
+  deploy-vps-proxy:
     needs: verify
     runs-on: ubuntu-latest
     steps:
