@@ -1,14 +1,19 @@
 <script lang="ts">
-	let { src, alt }: { src: string; alt: string } = $props();
+	let {
+		src,
+		alt,
+		sizes = '(max-width: 855px) max(378px, calc(100vw - 66px)), (max-width: 1120px) calc((100vw - 100px) / 2), 510px',
+		loading = 'lazy'
+	}: { src: string; alt: string; sizes?: string; loading?: 'lazy' | 'eager' } = $props();
 </script>
 
 <picture>
 	<source
 		srcset="{src}-640.webp 640w, {src}-960.webp 960w, {src}.webp 1280w"
-		sizes="(max-width: 855px) max(378px, calc(100vw - 66px)), (max-width: 1120px) calc((100vw - 100px) / 2), 510px"
+		{sizes}
 		type="image/webp"
 	/>
-	<img src="{src}.jpg" {alt} width="1280" height="800" loading="lazy" decoding="async" />
+	<img src="{src}.jpg" {alt} width="1280" height="800" {loading} decoding="async" />
 </picture>
 
 <style lang="scss">

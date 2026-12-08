@@ -10,6 +10,9 @@
 	import Languages from '$lib/sections/Languages.svelte';
 	import Contact from '$lib/sections/Contact.svelte';
 	import Footer from '$lib/layout/Footer.svelte';
+	import CommandPalette from '$lib/components/CommandPalette.svelte';
+
+	let palette: CommandPalette;
 
 	let { data }: { data: { portfolio: PortfolioData } } = $props();
 	const { portfolio } = $derived(data);
@@ -59,10 +62,16 @@
 	{@html `<script type="application/ld+json">${structuredData}</script>`}
 </svelte:head>
 
-<Header />
+<Header onCommand={() => palette.show()} />
+<CommandPalette
+	bind:this={palette}
+	email={portfolio.hero.email}
+	github={portfolio.hero.github}
+	linkedin={portfolio.hero.linkedin}
+/>
 <main>
 	<Section id="hero" reveal={false}>
-		<Hero hero={portfolio.hero} />
+		<Hero hero={portfolio.hero} onCommand={() => palette.show()} />
 	</Section>
 
 	<Section id="about" index="01" label="About" title="A bit of context">

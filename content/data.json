@@ -59,7 +59,13 @@
 			"date": "Oct 2026 – Present",
 			"url": "",
 			"github": "https://github.com/StastkaJan/dev-agent-team",
-			"image": "/projects/dat"
+			"image": "/projects/dat",
+			"details": {
+				"problem": "Coding agents write code fast, but someone still has to turn a ticket into a plan, check every diff and shepherd the pull request. Doing that by hand for each task makes the human the bottleneck.",
+				"built": "A desktop app (Tauri + React) on a Rust backend that runs a small team of Claude agents. Tickets and review requests go in; agents plan, implement and review the work, and reviewed pull requests come out. Runs and their state are stored in SQLite.",
+				"challenge": "Keeping a human in control without slowing everything down. The pipeline pauses at three checkpoints (plan, local review, remote review) where I can approve, adjust or send the work back.",
+				"result": "I review plans and diffs at the checkpoints instead of writing every line myself."
+			}
 		},
 		{
 			"id": "papuplan",
@@ -69,7 +75,13 @@
 			"date": "Jun 2026 – Present",
 			"url": "https://papuplan.cz/",
 			"github": "",
-			"image": "/projects/papuplan"
+			"image": "/projects/papuplan",
+			"details": {
+				"problem": "Planning a week of meals for a household, while juggling tastes, diets and one shopping trip, is a chore that comes back every week.",
+				"built": "A SvelteKit app on PostgreSQL with Drizzle ORM. You get a weekly grid for breakfast, lunch and dinner, an auto-compose that fills the week from your cuisine preferences and dietary restrictions, and a generated shopping list. It ships as a Docker container.",
+				"challenge": "Making the planner usable by AI assistants as well as by people. An MCP server exposes plans, recipes and the shopping list as tools, so an assistant can search recipes and fill meal slots for you.",
+				"result": "Live at papuplan.cz and usable from the browser or from an AI assistant."
+			}
 		},
 		{
 			"id": "portfolio",
@@ -79,7 +91,13 @@
 			"date": "Jul 2026",
 			"url": "https://stastka.dev/",
 			"github": "https://github.com/StastkaJan/portfolio",
-			"image": "/projects/portfolio"
+			"image": "/projects/portfolio",
+			"details": {
+				"problem": "A frontend developer's portfolio has to be the proof itself: fast, accessible and carefully built, not just a list of claims.",
+				"built": "SvelteKit with Svelte 5, prerendered from a single JSON content file and deployed to Cloudflare Pages. There are no UI or animation libraries: the interactions use platform features like View Transitions, the Popover API, <dialog> and scroll-driven animations.",
+				"challenge": "Adding rich interaction without paying for it in layout shift, bundle size or accessibility. Every effect respects reduced-motion settings and works with a keyboard.",
+				"result": "A static site that shows its own Core Web Vitals live in the hero, so visitors can check the performance claims themselves."
+			}
 		},
 		{
 			"id": "trucking",
@@ -89,7 +107,13 @@
 			"date": "Jan 2020 – May 2020",
 			"url": "https://www.liberec-autodoprava.cz/",
 			"github": "",
-			"image": "/projects/autodoprava"
+			"image": "/projects/autodoprava",
+			"details": {
+				"problem": "A Liberec trucking company with crane trucks had an outdated WordPress site that undersold its services.",
+				"built": "A full redesign on WordPress: a new layout, rewritten content, a fleet overview and basic on-page SEO.",
+				"challenge": "Explaining specialised heavy-transport services clearly to non-technical customers, within the limits of an off-the-shelf CMS.",
+				"result": "Relaunched at liberec-autodoprava.cz."
+			}
 		}
 	],
 	"coreStack": [
