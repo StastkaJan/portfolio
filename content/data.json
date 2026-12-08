@@ -52,6 +52,24 @@
 	],
 	"projects": [
 		{
+			"id": "dat",
+			"title": "DAT — Dev Agent Team",
+			"description": "A code-driven dev team of Claude agents: tickets and review requests go in, reviewed PRs come out, with human checkpoints at plan, local review and remote review. Rust backend with a Tauri desktop app.",
+			"tech": ["Rust", "Tauri", "React", "SQLite", "Claude"],
+			"date": "Oct 2026 – Present",
+			"url": "",
+			"github": "https://github.com/StastkaJan/dev-agent-team"
+		},
+		{
+			"id": "papuplan",
+			"title": "Papu plan",
+			"description": "Weekly meal planner. Plan breakfast, lunch and dinner across the week, auto-compose a plan from your cuisine preferences and dietary restrictions, and get a shopping list. Includes an MCP server so AI assistants can plan meals too.",
+			"tech": ["SvelteKit", "TypeScript", "PostgreSQL", "Drizzle", "Docker", "MCP"],
+			"date": "Jun 2026 – Present",
+			"url": "https://papuplan.cz/",
+			"github": ""
+		},
+		{
 			"id": "portfolio",
 			"title": "Personal Portfolio",
 			"description": "This site. A self-hosted portfolio built with SvelteKit and Svelte 5. Prerendered from JSON content, containerized, and served as static files by Caddy with automatic HTTPS.",
@@ -181,10 +199,6 @@
 		{
 			"name": "English",
 			"level": "Professional"
-		},
-		{
-			"name": "German",
-			"level": "Limited"
 		}
 	]
 }
