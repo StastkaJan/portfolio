@@ -1,24 +1,32 @@
 <script lang="ts">
+	import Chevron from './icons/Chevron.svelte';
 	import type { ProjectItem } from '$lib/types';
 	import ProjectThumb from './ProjectThumb.svelte';
 	import TagList from './TagList.svelte';
 	import GitHub from './icons/GitHub.svelte';
 	import ExternalLink from './icons/ExternalLink.svelte';
 
-	let { project }: { project: ProjectItem } = $props();
+	let { project, onOpen }: { project: ProjectItem; onOpen: () => void } = $props();
+
+	// Card-local pointer position for the spotlight border.
+	function spot(e: PointerEvent) {
+		const el = e.currentTarget as HTMLElement;
+		const r = el.getBoundingClientRect();
+		el.style.setProperty('--x', `${e.clientX - r.left}px`);
+		el.style.setProperty('--y', `${e.clientY - r.top}px`);
+	}
 </script>
 
-<article class="project">
+<article class="project" id="project-{project.id}" onpointermove={spot}>
 	{#if project.image}
-		<a
-			href={project.url || undefined}
-			target="_blank"
-			rel="noopener noreferrer"
+		<button
+			type="button"
 			class="thumb"
-			aria-label="Visit {project.title}"
+			onclick={onOpen}
+			aria-label="Open {project.title} case study"
 		>
-			<ProjectThumb src={project.image} alt={project.title} />
-		</a>
+			<ProjectThumb src={project.image} alt="" />
+		</button>
 	{/if}
 
 	<div class="body">
@@ -53,6 +61,10 @@
 		<p>{project.description}</p>
 
 		<TagList tags={project.tech} label="Tech stack" />
+
+		<button type="button" class="more" onclick={onOpen}>
+			Case study <span class="chev"><Chevron size={16} /></span>
+		</button>
 	</div>
 </article>
 
@@ -63,10 +75,48 @@
 		border: 1px solid var(--border);
 		border-radius: var(--radius);
 		overflow: hidden;
-		transition: border-color var(--transition);
+		position: relative;
+		background: var(--bg-card);
+		transition:
+			border-color var(--transition),
+			translate 0.3s ease;
+
+		// Spotlight: glow on the border + faint fill following the pointer
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			inset: 0;
+			border-radius: inherit;
+			pointer-events: none;
+			opacity: 0;
+			transition: opacity 0.3s ease;
+		}
+		&::before {
+			padding: 1px;
+			background: radial-gradient(
+				300px circle at var(--x) var(--y),
+				var(--accent),
+				transparent 60%
+			);
+			mask:
+				linear-gradient(#000 0 0) content-box exclude,
+				linear-gradient(#000 0 0);
+		}
+		&::after {
+			background: radial-gradient(
+				500px circle at var(--x) var(--y),
+				var(--accent-soft),
+				transparent 50%
+			);
+		}
 
 		&:hover {
 			border-color: var(--border-strong);
+			&::before,
+			&::after {
+				opacity: 1;
+			}
 			.thumb :global(img) {
 				transform: scale(1.03);
 				filter: grayscale(0);
@@ -76,12 +126,43 @@
 
 	.thumb {
 		display: block;
+		width: 100%;
+		padding: 0;
+		background: none;
 		overflow: hidden;
 		aspect-ratio: 16 / 10;
 		border-bottom: 1px solid var(--border);
 	}
 
+	.more {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.2rem;
+		margin-top: auto;
+		align-self: flex-start;
+		background: none;
+		padding: 0.25rem 0;
+		color: var(--accent);
+		font-size: 0.85rem;
+		font-weight: 600;
+
+		.chev {
+			display: inline-flex;
+			transition: translate 0.2s ease;
+		}
+		&:hover .chev {
+			translate: 4px 0;
+		}
+	}
+
+	.thumb:focus-visible,
+	.more:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: -2px;
+	}
+
 	.body {
+		flex: 1;
 		padding: 1.75rem;
 		display: flex;
 		flex-direction: column;

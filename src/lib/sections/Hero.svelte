@@ -2,10 +2,11 @@
 	import type { HeroData } from '$lib/types';
 	import Button from '$lib/components/Button.svelte';
 	import SocialLinks from '$lib/components/SocialLinks.svelte';
+	import { modKey } from '$lib/platform';
 	import avatar400 from '$lib/assets/avatar-400.webp';
 	import avatar800 from '$lib/assets/avatar-800.webp';
 
-	let { hero }: { hero: HeroData } = $props();
+	let { hero, onCommand }: { hero: HeroData; onCommand: () => void } = $props();
 </script>
 
 <div class="grid">
@@ -22,6 +23,9 @@
 			<Button href="#contact" variant="primary">Get in touch</Button>
 			<SocialLinks linkedin={hero.linkedin} github={hero.github} />
 		</div>
+		<p class="hint">
+			Press <button type="button" onclick={onCommand}><kbd>{$modKey} K</kbd></button> to jump anywhere
+		</p>
 	</div>
 
 	<picture class="portrait">
@@ -109,6 +113,36 @@
 		line-height: 1.75;
 		max-width: 500px;
 		margin-bottom: 2.25rem;
+	}
+
+	.hint {
+		font-family: var(--font-mono);
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		margin-top: 1.75rem;
+
+		button {
+			background: none;
+			padding: 0;
+			font: inherit;
+
+			&:hover kbd,
+			&:focus-visible kbd {
+				border-color: var(--accent);
+			}
+			&:focus-visible {
+				outline: 2px solid var(--accent);
+				outline-offset: 2px;
+			}
+		}
+
+		kbd {
+			font: inherit;
+			color: var(--accent);
+			border: 1px solid var(--border-strong);
+			border-radius: 4px;
+			padding: 0.05rem 0.35rem;
+		}
 	}
 
 	.ctas {

@@ -39,6 +39,14 @@ export interface ProjectItem {
 	url?: string;
 	github?: string;
 	image?: string;
+	details?: ProjectDetails;
+}
+
+export interface ProjectDetails {
+	problem: string;
+	built: string;
+	challenge: string;
+	result: string;
 }
 
 export interface CoreSkill {

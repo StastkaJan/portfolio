@@ -3,6 +3,7 @@
 	import Button from '$lib/components/Button.svelte';
 	import SocialLinks from '$lib/components/SocialLinks.svelte';
 	import Mail from '$lib/components/icons/Mail.svelte';
+	import CopyButton from '$lib/components/CopyButton.svelte';
 
 	let { hero }: { hero: HeroData } = $props();
 </script>
@@ -13,7 +14,10 @@
 	</p>
 
 	<div class="links">
-		<Button href="mailto:{hero.email}" variant="primary"><Mail /> {hero.email}</Button>
+		<span class="email">
+			<Button href="mailto:{hero.email}" variant="primary"><Mail /> {hero.email}</Button>
+			<CopyButton text={hero.email} label="Copy email address" />
+		</span>
 		<SocialLinks linkedin={hero.linkedin} github={hero.github} />
 	</div>
 </div>
@@ -28,6 +32,11 @@
 		font-size: 1.1rem;
 		line-height: 1.8;
 		margin-bottom: 2.25rem;
+	}
+
+	.email {
+		display: inline-flex;
+		gap: 0.4rem;
 	}
 
 	.links {

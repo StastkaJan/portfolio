@@ -7,6 +7,7 @@
 	--accent: #f5b13d;
 	--accent-dim: #b9832a;
 	--accent-soft: rgba(245, 177, 61, 0.12);
+	--live: oklch(0.82 0.13 200);
 
 	--text: #ece9e2;
 	--text-muted: #8a8578;
@@ -23,6 +24,30 @@
 	--section-pad: 7rem;
 	--nav-height: 68px;
 	--transition: 0.2s ease;
+	color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+	color-scheme: light;
+	--bg: #f7f5f0;
+	--bg-card: #fffdf8;
+	--bg-card-hover: #f0ece3;
+	--bg-nav: rgba(247, 245, 240, 0.8);
+	--accent: #9a5b00;
+	--accent-dim: #7a4800;
+	--accent-soft: rgba(154, 91, 0, 0.1);
+	--live: oklch(0.5 0.11 210);
+	--text: #1b1a17;
+	--text-muted: #5f5a50;
+	--border: #e3ded3;
+	--border-strong: #d2ccbf;
+}
+
+// Theme switch is animated by a clip-path in Header.svelte, not a crossfade.
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+	mix-blend-mode: normal;
 }
 
 *,
@@ -141,4 +166,21 @@ select {
 ::-webkit-scrollbar-thumb {
 	background: var(--border-strong);
 	border-radius: 3px;
+}
+
+// Project card ↔ detail dialog morph (ProjectDetail.svelte): box and image move, the
+// card's text fades out fast so it doesn't stretch and ghost over the dialog.
+::view-transition-group(project-card),
+::view-transition-group(project-media) {
+	animation-duration: 0.4s;
+	animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-old(project-card) {
+	animation-duration: 0.12s;
+}
+::view-transition-old(project-card),
+::view-transition-new(project-card) {
+	height: 100%;
+	object-fit: cover;
+	object-position: top;
 }

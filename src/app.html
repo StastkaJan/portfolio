@@ -21,6 +21,12 @@
 				href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
 			/>
 		</noscript>
+		<script>
+			// Apply saved/OS theme before first paint (no flash).
+			document.documentElement.dataset.theme =
+				localStorage.getItem('theme') ||
+				(matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
