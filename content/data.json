@@ -58,7 +58,8 @@
 			"tech": ["Rust", "Tauri", "React", "SQLite", "Claude"],
 			"date": "Oct 2026 – Present",
 			"url": "",
-			"github": "https://github.com/StastkaJan/dev-agent-team"
+			"github": "https://github.com/StastkaJan/dev-agent-team",
+			"image": "/projects/dat"
 		},
 		{
 			"id": "papuplan",
@@ -67,7 +68,8 @@
 			"tech": ["SvelteKit", "TypeScript", "PostgreSQL", "Drizzle", "Docker", "MCP"],
 			"date": "Jun 2026 – Present",
 			"url": "https://papuplan.cz/",
-			"github": ""
+			"github": "",
+			"image": "/projects/papuplan"
 		},
 		{
 			"id": "portfolio",
