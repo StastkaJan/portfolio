@@ -6,7 +6,8 @@ const config = {
 	preprocess: vitePreprocess(),
 	kit: {
 		adapter: adapter(),
-		inlineStyleThreshold: 16000
+		// page CSS is ~25 KB after the interactive redesign; keep it inlined (no render-blocking link)
+		inlineStyleThreshold: 32000
 	}
 };
 
